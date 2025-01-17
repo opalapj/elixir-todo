@@ -24,3 +24,7 @@ todo-*.tar
 
 # Temporary files, for example, from tests.
 /tmp/
+
+# IntelliJ project configuration.
+*.iml
+.idea/
