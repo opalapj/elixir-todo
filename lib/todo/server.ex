@@ -2,7 +2,7 @@ defmodule Todo.Server do
   use GenServer
 
   def start do
-    GenServer.start(TodoServer, nil)
+    GenServer.start(Todo.Server, nil)
   end
 
   def add_entry(todo_server, new_entry) do
@@ -15,12 +15,12 @@ defmodule Todo.Server do
 
   @impl GenServer
   def init(_) do
-    {:ok, TodoList.new()}
+    {:ok, Todo.List.new()}
   end
 
   @impl GenServer
   def handle_cast({:add_entry, new_entry}, todo_list) do
-    new_state = TodoList.add_entry(todo_list, new_entry)
+    new_state = Todo.List.add_entry(todo_list, new_entry)
     {:noreply, new_state}
   end
 
@@ -28,7 +28,7 @@ defmodule Todo.Server do
   def handle_call({:entries, date}, _, todo_list) do
     {
       :reply,
-      TodoList.entries(todo_list, date),
+      Todo.List.entries(todo_list, date),
       todo_list
     }
   end
