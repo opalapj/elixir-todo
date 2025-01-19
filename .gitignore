@@ -28,3 +28,6 @@ todo-*.tar
 # IntelliJ project configuration.
 *.iml
 .idea/
+
+# Project's database.
+database/
