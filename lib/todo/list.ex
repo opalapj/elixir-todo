@@ -8,7 +8,16 @@ defmodule Todo.List do
   - querying a to-do list (`Todo.List.entries/2`).
   """
 
-defstruct [new_entry_id: 1, entries: %{}]
+  defstruct new_entry_id: 1, entries: %{}
+
+  @typedoc """
+  Represents struct with :new_entry_id as positive integer and :entries as map.
+  """
+  @type t :: %__MODULE__{new_entry_id: entry_id, entries: entries}
+  @type entries :: %{entry_id => entry}
+  @type entry :: map
+  @type entry_id :: pos_integer
+  @type date :: {year :: integer, month :: integer, day :: integer}
 
   @doc """
   Create completely new to-do list or from existing list of tasks.
@@ -21,6 +30,8 @@ defstruct [new_entry_id: 1, entries: %{}]
 
       existing_list = Todo.List.new([%{date: {2025, 01, 21}, subject: "Dentist"}])
   """
+  @spec new() :: Todo.List.t()
+  @spec new([Todo.List.entry()]) :: Todo.List.t()
   def new(entries \\ []) do
     Enum.reduce(
       entries,
@@ -35,6 +46,7 @@ defstruct [new_entry_id: 1, entries: %{}]
       todo_list = Todo.List.new() |>
       Todo.List.add_entry(%{date: {2025, 01, 21}, subject: "Dentist"})
   """
+  @spec add_entry(Todo.List.t(), Todo.List.entry()) :: Todo.List.t()
   def add_entry(todo_list, entry) do
     new_entry_id = todo_list.new_entry_id
     new_entry = Map.put(entry, :id, new_entry_id)
@@ -52,6 +64,7 @@ defstruct [new_entry_id: 1, entries: %{}]
 
       Todo.List.entries(todo_list, {2025, 01, 21})
   """
+  @spec entries(Todo.List.t(), Todo.List.date()) :: [Todo.List.entry()]
   def entries(todo_list, date) do
     todo_list.entries
     |> Map.values()
