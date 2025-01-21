@@ -1,23 +1,39 @@
 defmodule Todo.Database do
+  @moduledoc """
+  A module to help storing data.
+
+  Clients will provide a key and the corresponding data. The data will be stored
+  in the file that bears the same name as the key.
+  """
+
   use GenServer
 
-  @db_folder "./database"
+  @database_dir "./database"
 
+  @doc """
+  Starts a GenServer process which makes database directory.
+  """
   def start() do
     GenServer.start(__MODULE__, nil, name: __MODULE__)
   end
 
+  @doc """
+  Stores data in database directory under specified key.
+  """
   def store(key, data) do
     GenServer.cast(__MODULE__, {:store, key, data})
   end
 
+  @doc """
+  Get data from database directory under specified key.
+  """
   def get(key) do
     GenServer.call(__MODULE__, {:get, key})
   end
 
   @impl GenServer
   def init(_) do
-    File.mkdir_p(@db_folder)
+    File.mkdir_p(@database_dir)
     {:ok, nil}
   end
 
@@ -42,6 +58,6 @@ defmodule Todo.Database do
   end
 
   defp filepath(key) do
-    Path.join(@db_folder, to_string(key))
+    Path.join(@database_dir, to_string(key))
   end
 end
