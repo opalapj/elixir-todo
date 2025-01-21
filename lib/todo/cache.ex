@@ -10,6 +10,7 @@ defmodule Todo.Cache do
   Starts a GenServer process which stores to-do lists (elixir map) as process's
   state.
   """
+  @spec start() :: {:ok, pid}
   def start() do
     GenServer.start(__MODULE__, nil)
   end
@@ -18,6 +19,7 @@ defmodule Todo.Cache do
   Retrieves a to-do server process (its pid) for a given name, optionally
   starting the process if it isn’t already running.
   """
+  @spec server_process(cache_pid :: pid, todo_list_name :: String.t()) :: pid
   def server_process(cache_pid, todo_list_name) do
     GenServer.call(cache_pid, {:server_process, todo_list_name})
   end
