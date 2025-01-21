@@ -1,10 +1,23 @@
 defmodule Todo.Cache do
+  @moduledoc """
+  A module to manage a state—essentially a key-value structure (elixir map) that
+  maps to-do list names to to-do server pids.
+  """
+
   use GenServer
 
+  @doc """
+  Starts a GenServer process which stores to-do lists (elixir map) as process's
+  state.
+  """
   def start() do
     GenServer.start(__MODULE__, nil)
   end
 
+  @doc """
+  Retrieves a to-do server process (its pid) for a given name, optionally
+  starting the process if it isn’t already running.
+  """
   def server_process(cache_pid, todo_list_name) do
     GenServer.call(cache_pid, {:server_process, todo_list_name})
   end
