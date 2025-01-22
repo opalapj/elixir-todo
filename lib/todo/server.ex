@@ -35,10 +35,10 @@ defmodule Todo.Server do
 
   Executes `Todo.List.new/1` during the creation of a new process.
   """
-  @spec start() :: {:ok, pid}
-  def start() do
+  @spec start(String.t()) :: {:ok, pid}
+  def start(todo_list_name) do
     # GenServer.start(module, init_arg, options \\ [])
-    GenServer.start(__MODULE__, nil)
+    GenServer.start(__MODULE__, todo_list_name)
     # GenServer.start returns {:ok, pid}, where pid is the PID of the server.
   end
 
@@ -78,8 +78,8 @@ defmodule Todo.Server do
   @impl GenServer
   def init(init_arg)
 
-  def init(_) do
-    state = Todo.List.new()
+  def init(todo_list_name) do
+    state = {todo_list_name, Todo.List.new()}
     {:ok, state}
   end
 
@@ -93,9 +93,10 @@ defmodule Todo.Server do
   @impl GenServer
   def handle_cast(request, state)
 
-  def handle_cast({:add_entry, new_entry}, todo_list) do
-    new_state = Todo.List.add_entry(todo_list, new_entry)
-    {:noreply, new_state}
+  def handle_cast({:add_entry, new_entry}, {name, todo_list}) do
+    new_todo_list = Todo.List.add_entry(todo_list, new_entry)
+    Todo.Database.store(name, new_todo_list)
+    {:noreply, {name, new_todo_list}}
   end
 
   @doc """
@@ -109,9 +110,8 @@ defmodule Todo.Server do
   @impl GenServer
   def handle_call(request, from, state)
 
-  def handle_call({:entries, date}, _, todo_list) do
+  def handle_call({:entries, date}, _, state = {_, todo_list}) do
     reply = Todo.List.entries(todo_list, date)
-    new_state = todo_list
-    {:reply, reply, new_state}
+    {:reply, reply, state}
   end
 end
