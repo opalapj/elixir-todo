@@ -13,6 +13,7 @@ defmodule Todo.Database do
   @doc """
   Starts a GenServer process which makes database directory.
   """
+  @spec start() :: {:ok, pid}
   def start() do
     GenServer.start(__MODULE__, nil, name: __MODULE__)
   end
@@ -20,6 +21,7 @@ defmodule Todo.Database do
   @doc """
   Stores data in database directory under specified key.
   """
+  @spec store(String.t(), term) :: :ok
   def store(key, data) do
     GenServer.cast(__MODULE__, {:store, key, data})
   end
@@ -27,6 +29,7 @@ defmodule Todo.Database do
   @doc """
   Get data from database directory under specified key.
   """
+  @spec get(String.t()) :: term
   def get(key) do
     GenServer.call(__MODULE__, {:get, key})
   end
