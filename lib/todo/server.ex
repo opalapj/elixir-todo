@@ -79,7 +79,7 @@ defmodule Todo.Server do
   def init(init_arg)
 
   def init(todo_list_name) do
-    state = {todo_list_name, Todo.List.new()}
+    state = {todo_list_name, Todo.Database.get(todo_list_name) || Todo.List.new()}
     {:ok, state}
   end
 
