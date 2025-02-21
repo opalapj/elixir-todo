@@ -37,9 +37,12 @@ defmodule Todo.Server do
   """
   @spec start(String.t()) :: {:ok, pid}
   def start(todo_list_name) do
+    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
     # GenServer.start(module, init_arg, options \\ [])
-    GenServer.start(__MODULE__, todo_list_name)
+    r = GenServer.start(__MODULE__, todo_list_name)
     # GenServer.start returns {:ok, pid}, where pid is the PID of the server.
+    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
+    r
   end
 
   @doc """
@@ -47,10 +50,13 @@ defmodule Todo.Server do
   """
   @spec add_entry(pid, Todo.List.entry()) :: :ok
   def add_entry(todo_server, new_entry) do
+    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
     # GenServer.cast(server, request)
-    GenServer.cast(todo_server, {:add_entry, new_entry})
+    r = GenServer.cast(todo_server, {:add_entry, new_entry})
     # GenServer.cast always returns :ok regardless of whether the destination
     # server (or node) exists.
+    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
+    r
   end
 
   @doc """
@@ -58,9 +64,12 @@ defmodule Todo.Server do
   """
   @spec entries(pid, Todo.List.date()) :: [Todo.List.entry()]
   def entries(todo_server, date) do
+    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
     # GenServer.call(server, request, timeout \\ 5000)
-    GenServer.call(todo_server, {:entries, date})
+    r = GenServer.call(todo_server, {:entries, date})
     # GenServer.call returns (forwards from handle_call callback) reply.
+    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
+    r
   end
 
   # GenServer callbacks.
@@ -79,7 +88,9 @@ defmodule Todo.Server do
   def init(init_arg)
 
   def init(todo_list_name) do
+    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
     state = {todo_list_name, Todo.Database.get(todo_list_name) || Todo.List.new()}
+    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     {:ok, state}
   end
 
@@ -94,8 +105,10 @@ defmodule Todo.Server do
   def handle_cast(request, state)
 
   def handle_cast({:add_entry, new_entry}, {name, todo_list}) do
+    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
     new_todo_list = Todo.List.add_entry(todo_list, new_entry)
     Todo.Database.store(name, new_todo_list)
+    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     {:noreply, {name, new_todo_list}}
   end
 
@@ -111,7 +124,9 @@ defmodule Todo.Server do
   def handle_call(request, from, state)
 
   def handle_call({:entries, date}, _, state = {_, todo_list}) do
+    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
     reply = Todo.List.entries(todo_list, date)
+    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     {:reply, reply, state}
   end
 end

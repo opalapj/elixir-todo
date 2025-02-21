@@ -15,7 +15,10 @@ defmodule Todo.Database do
   """
   @spec start() :: {:ok, pid}
   def start() do
-    GenServer.start(__MODULE__, nil, name: __MODULE__)
+    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
+    r = GenServer.start(__MODULE__, nil, name: __MODULE__)
+    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
+    r
   end
 
   @doc """
@@ -23,7 +26,10 @@ defmodule Todo.Database do
   """
   @spec store(String.t(), term) :: :ok
   def store(key, data) do
-    GenServer.cast(__MODULE__, {:store, key, data})
+    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
+    r = GenServer.cast(__MODULE__, {:store, key, data})
+    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
+    r
   end
 
   @doc """
@@ -31,32 +37,44 @@ defmodule Todo.Database do
   """
   @spec get(String.t()) :: term
   def get(key) do
-    GenServer.call(__MODULE__, {:get, key})
+    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
+    r = GenServer.call(__MODULE__, {:get, key})
+    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
+    r
   end
 
   @impl GenServer
   def init(_) do
+    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
     File.mkdir_p(@database_dir)
+    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     {:ok, nil}
   end
 
   @impl GenServer
   def handle_cast({:store, key, data}, state) do
+    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
     key
     |> filepath()
     |> File.write(:erlang.term_to_binary(data))
 
+    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     {:noreply, state}
   end
 
   @impl GenServer
   def handle_call({:get, key}, _, state) do
+    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
     data =
       case File.read(filepath(key)) do
-        {:ok, binary} -> :erlang.binary_to_term(binary)
+        {:ok, binary} ->
+          IO.puts("long running file reading")
+          :timer.sleep(3000)
+          :erlang.binary_to_term(binary)
         _ -> nil
       end
 
+    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     {:reply, data, state}
   end
 

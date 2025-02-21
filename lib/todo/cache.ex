@@ -12,7 +12,10 @@ defmodule Todo.Cache do
   """
   @spec start() :: {:ok, pid}
   def start() do
-    GenServer.start(__MODULE__, nil)
+    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
+    r = GenServer.start(__MODULE__, nil)
+    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
+    r
   end
 
   @doc """
@@ -21,18 +24,24 @@ defmodule Todo.Cache do
   """
   @spec server_process(cache_pid :: pid, todo_list_name :: String.t()) :: pid
   def server_process(cache_pid, todo_list_name) do
-    GenServer.call(cache_pid, {:server_process, todo_list_name})
+    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
+    r = GenServer.call(cache_pid, {:server_process, todo_list_name})
+    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
+    r
   end
 
   @impl GenServer
   def init(_) do
+    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
     Todo.Database.start()
+    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     {:ok, %{}}
   end
 
   @impl GenServer
   def handle_call({:server_process, todo_list_name}, _, todo_servers) do
-    case Map.fetch(todo_servers, todo_list_name) do
+    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
+    r = case Map.fetch(todo_servers, todo_list_name) do
       {:ok, todo_server} ->
         {:reply, todo_server, todo_servers}
 
@@ -41,5 +50,7 @@ defmodule Todo.Cache do
         todo_servers = Map.put(todo_servers, todo_list_name, new_server)
         {:reply, new_server, todo_servers}
     end
+    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
+    r
   end
 end
