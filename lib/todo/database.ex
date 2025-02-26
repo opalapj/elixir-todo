@@ -38,7 +38,7 @@ defmodule Todo.Database do
   @spec get(String.t()) :: term
   def get(key) do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
-    r = GenServer.call(__MODULE__, {:get, key})
+    r = GenServer.call(__MODULE__, {:get, key}, :infinity)
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     r
   end

@@ -89,9 +89,11 @@ defmodule Todo.Server do
 
   def init(todo_list_name) do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
-    state = {todo_list_name, Todo.Database.get(todo_list_name) || Todo.List.new()}
+    # state = {todo_list_name, Todo.Database.get(todo_list_name) || Todo.List.new()}
+    state = {todo_list_name, nil}
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
-    {:ok, state}
+    # {:ok, state}
+    {:ok, state, {:continue, :init}}
   end
 
   @doc """
@@ -128,5 +130,13 @@ defmodule Todo.Server do
     reply = Todo.List.entries(todo_list, date)
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     {:reply, reply, state}
+  end
+
+  @impl GenServer
+  def handle_continue(:init, {todo_list_name, nil}) do
+    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
+    new_state = {todo_list_name, Todo.Database.get(todo_list_name) || Todo.List.new()}
+    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
+    {:noreply, new_state}
   end
 end
