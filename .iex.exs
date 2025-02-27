@@ -1,25 +1,14 @@
 IO.inspect(self(), label: "main pid")
 
-# Test Todo.Cache.start
-{:ok, cache_server} = Todo.Cache.start()
+# Test Todo.DatabaseWorker.start
+db_folder = "./database"
+{:ok, worker_server_0} = Todo.DatabaseWorker.start(db_folder)
+{:ok, worker_server_1} = Todo.DatabaseWorker.start(db_folder)
+{:ok, worker_server_2} = Todo.DatabaseWorker.start(db_folder)
 
-IO.inspect(cache_server, label: "cache_server pid")
-IO.inspect(:sys.get_state(cache_server), label: "cache_server init state")
-
-
-# Test Todo.Cache.server_process
-IO.puts("get my list - start")
-my_list = Todo.Cache.server_process(cache_server, "My list")
-IO.puts("get my list - end")
-
-IO.inspect(my_list, label: "my_list pid")
-# IO.inspect(:sys.get_state(my_list), label: "my_list")
-
-IO.puts("get his list - start")
-his_list = Todo.Cache.server_process(cache_server, "His list")
-IO.puts("get his list - end")
-
-IO.inspect(his_list, label: "his_list pid")
-# IO.inspect(:sys.get_state(his_list), label: "his_list")
-
-IO.inspect(:sys.get_state(cache_server), label: "cache_server state")
+IO.inspect(worker_server_0, label: "worker_server_0 pid")
+IO.inspect(:sys.get_state(worker_server_0), label: "worker_server_0 state")
+IO.inspect(worker_server_1, label: "worker_server_1 pid")
+IO.inspect(:sys.get_state(worker_server_1), label: "worker_server_1 state")
+IO.inspect(worker_server_2, label: "worker_server_2 pid")
+IO.inspect(:sys.get_state(worker_server_2), label: "worker_server_2 state")
