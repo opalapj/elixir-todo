@@ -48,7 +48,7 @@ defmodule Todo.Database do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
     File.mkdir_p(@database_dir)
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
-    {:ok, nil}
+    {:ok, start_workers()}
   end
 
   @impl GenServer
@@ -80,5 +80,12 @@ defmodule Todo.Database do
 
   defp filepath(key) do
     Path.join(@database_dir, to_string(key))
+  end
+
+  defp start_workers() do
+    for index <- 1..3, into: %{} do
+      {:ok, pid} = Todo.DatabaseWorker.start(@database_dir)
+      {index - 1, pid}
+    end
   end
 end
