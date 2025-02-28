@@ -33,11 +33,17 @@ defmodule Todo.List do
   @spec new() :: Todo.List.t()
   @spec new([Todo.List.entry()]) :: Todo.List.t()
   def new(entries \\ []) do
-    Enum.reduce(
-      entries,
-      %Todo.List{},
-      fn entry, todo_list -> add_entry(todo_list, entry) end
-    )
+    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
+
+    r =
+      Enum.reduce(
+        entries,
+        %Todo.List{},
+        fn entry, todo_list -> add_entry(todo_list, entry) end
+      )
+
+    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
+    r
   end
 
   @doc """
@@ -48,10 +54,13 @@ defmodule Todo.List do
   """
   @spec add_entry(Todo.List.t(), Todo.List.entry()) :: Todo.List.t()
   def add_entry(todo_list, entry) do
+    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
     new_entry_id = todo_list.new_entry_id
     new_entry = Map.put(entry, :id, new_entry_id)
     updated_entries = Map.put(todo_list.entries, new_entry_id, new_entry)
-    %Todo.List{todo_list | entries: updated_entries, new_entry_id: new_entry_id + 1}
+    r = %Todo.List{todo_list | entries: updated_entries, new_entry_id: new_entry_id + 1}
+    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
+    r
   end
 
   @doc """
@@ -66,24 +75,14 @@ defmodule Todo.List do
   """
   @spec entries(Todo.List.t(), Todo.List.date()) :: [Todo.List.entry()]
   def entries(todo_list, date) do
-    todo_list.entries
-    |> Map.values()
-    |> Enum.filter(fn entry -> entry.date == date end)
+    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
+
+    r =
+      todo_list.entries
+      |> Map.values()
+      |> Enum.filter(fn entry -> entry.date == date end)
+
+    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
+    r
   end
-
-  # def update_entry(todo_list, entry_id, updater_fun) do
-  #   case Map.fetch(todo_list.entries, entry_id) do
-  #     :error ->
-  #       todo_list
-  #
-  #     {:ok, old_entry} ->
-  #       new_entry = updater_fun.(old_entry)
-  #       new_entries = Map.put(todo_list.entries, new_entry.id, new_entry)
-  #       %Todo.List{todo_list | entries: new_entries}
-  #   end
-  # end
-
-  # def delete_entry(todo_list, entry_id) do
-  #   %Todo.List{todo_list | entries: Map.delete(todo_list.entries, entry_id)}
-  # end
 end

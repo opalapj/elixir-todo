@@ -59,8 +59,9 @@ defmodule Todo.Database do
   def init(_) do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
     File.mkdir_p(@database_dir)
+    state = start_workers()
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
-    {:ok, start_workers()}
+    {:ok, state}
   end
 
   @impl GenServer
