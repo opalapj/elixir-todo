@@ -9,6 +9,10 @@ defmodule Todo.DatabaseWorker do
     GenServer.cast(worker_pid, {:store, key, data})
   end
 
+  def get(worker_pid, key) do
+    GenServer.call(worker_pid, {:get, key})
+  end
+
   @impl GenServer
   def init(db_folder) do
     {:ok, db_folder}
@@ -21,6 +25,22 @@ defmodule Todo.DatabaseWorker do
     |> File.write(:erlang.term_to_binary(data))
 
     {:noreply, db_folder}
+  end
+
+  @impl GenServer
+  def handle_call({:get, key}, _, db_folder) do
+    data =
+      case File.read(filepath(db_folder, key)) do
+        {:ok, binary} ->
+          IO.puts("long running file reading")
+          :timer.sleep(3000)
+          :erlang.binary_to_term(binary)
+
+        _ ->
+          nil
+      end
+
+    {:reply, data, db_folder}
   end
 
   defp filepath(db_folder, key) do

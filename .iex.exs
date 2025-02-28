@@ -24,3 +24,13 @@ Todo.Database.start()
 Todo.DatabaseWorker.store(worker_server_0, "sample_0", %{date: {2025, 01, 21}, subject: "Dentist"})
 Todo.DatabaseWorker.store(worker_server_1, "sample_1", %{date: {2025, 01, 23}, subject: "Shopping"})
 Todo.DatabaseWorker.store(worker_server_2, "sample_2", %{date: {2025, 01, 21}, subject: "Movies"})
+
+
+# Test Todo.DatabaseWorker.get
+sample_0 = Todo.DatabaseWorker.get(worker_server_0, "sample_0")
+sample_1 = Todo.DatabaseWorker.get(worker_server_1, "sample_1")
+sample_2 = Todo.DatabaseWorker.get(worker_server_2, "sample_2")
+
+IO.inspect(sample_1, label: "sample_0")
+IO.inspect(sample_0, label: "sample_1")
+IO.inspect(sample_2, label: "sample_2")
