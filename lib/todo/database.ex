@@ -27,9 +27,12 @@ defmodule Todo.Database do
   @spec store(String.t(), term) :: :ok
   def store(key, data) do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
-    r = GenServer.cast(__MODULE__, {:store, key, data})
+
+    key
+    |> choose_worker()
+    |> Todo.DatabaseWorker.store(key, data)
+
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
-    r
   end
 
   @doc """
@@ -38,7 +41,12 @@ defmodule Todo.Database do
   @spec get(String.t()) :: term
   def get(key) do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
-    r = GenServer.call(__MODULE__, {:get, key}, :infinity)
+
+    r =
+      key
+      |> choose_worker()
+      |> Todo.DatabaseWorker.get(key)
+
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     r
   end
@@ -56,44 +64,9 @@ defmodule Todo.Database do
   end
 
   @impl GenServer
-  def handle_cast({:store, key, data}, state) do
-    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
-
-    key
-    |> filepath()
-    |> File.write(:erlang.term_to_binary(data))
-
-    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
-    {:noreply, state}
-  end
-
-  @impl GenServer
-  def handle_call({:get, key}, _, state) do
-    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
-
-    data =
-      case File.read(filepath(key)) do
-        {:ok, binary} ->
-          IO.puts("long running file reading")
-          :timer.sleep(3000)
-          :erlang.binary_to_term(binary)
-
-        _ ->
-          nil
-      end
-
-    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
-    {:reply, data, state}
-  end
-
-  @impl GenServer
   def handle_call({:choose_worker, key}, _, workers) do
     worker_key = :erlang.phash2(key, 3)
     {:reply, Map.get(workers, worker_key), workers}
-  end
-
-  defp filepath(key) do
-    Path.join(@database_dir, to_string(key))
   end
 
   defp start_workers() do
