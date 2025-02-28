@@ -38,3 +38,10 @@
 {:ok, db_server} = Todo.Database.start()
 IO.inspect(db_server, label: "db_server pid")
 IO.inspect(:sys.get_state(db_server), label: "workers")
+
+# Make Todo.Database.choose_worker function public before test.
+workers_for_integers = for integer <- 1..10, into: %{} do
+  worker = Todo.Database.choose_worker(integer)
+  {integer, worker}
+end
+IO.inspect(workers_for_integers)
