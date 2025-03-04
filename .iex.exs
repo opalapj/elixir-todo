@@ -4,15 +4,14 @@ IO.inspect(self(), label: "main pid")
 Todo.System.run()
 
 IO.inspect(cache_pid = Process.whereis(Todo.Cache), label: "cache pid")
-IO.inspect(Process.alive?(cache_pid), label: "cache alive")
-IO.inspect(Process.info(cache_pid), label: "cache info")
 IO.inspect(Process.info(cache_pid, [:registered_name, :links]), label: "cache registered name & links")
+IO.inspect(database_pid = Process.whereis(Todo.Database), label: "database pid")
+IO.inspect(Process.info(database_pid, [:registered_name, :links]), label: "database registered name & links")
 
 :timer.sleep(2000)
 Process.exit(cache_pid, :kill)
-# :timer.sleep(2000)
-
-# IO.inspect(Process.alive?(cache_pid), label: "cache alive")
+:timer.sleep(2000)
+Process.exit(database_pid, :kill)
 
 # Test Todo.Cache.start
 # IO.puts("cache, start")

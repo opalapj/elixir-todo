@@ -16,7 +16,7 @@ defmodule Todo.Database do
   @spec start() :: {:ok, pid}
   def start() do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
-    r = GenServer.start(__MODULE__, nil, name: __MODULE__)
+    r = GenServer.start_link(__MODULE__, nil, name: __MODULE__)
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     r
   end

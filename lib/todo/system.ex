@@ -6,6 +6,10 @@ defmodule Todo.System do
       %{
         id: Todo.Cache,
         start: {Todo.Cache, :start, []}
+      },
+      %{
+        id: Todo.Database,
+        start: {Todo.Database, :start, []}
       }
     ]
 
