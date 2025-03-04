@@ -33,7 +33,6 @@ defmodule Todo.Cache do
   @impl GenServer
   def init(_) do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
-    Todo.Database.start()
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     {:ok, %{}}
   end
