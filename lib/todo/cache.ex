@@ -13,7 +13,7 @@ defmodule Todo.Cache do
   @spec start() :: {:ok, pid}
   def start() do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
-    r = GenServer.start(__MODULE__, nil)
+    r = GenServer.start(__MODULE__, nil, name: __MODULE__)
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     r
   end
@@ -22,10 +22,10 @@ defmodule Todo.Cache do
   Retrieves a to-do server process (its pid) for a given name, optionally
   starting the process if it isn’t already running.
   """
-  @spec server_process(cache_pid :: pid, todo_list_name :: String.t()) :: pid
-  def server_process(cache_pid, todo_list_name) do
+  @spec server_process(todo_list_name :: String.t()) :: pid
+  def server_process(todo_list_name) do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
-    r = GenServer.call(cache_pid, {:server_process, todo_list_name})
+    r = GenServer.call(__MODULE__, {:server_process, todo_list_name})
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     r
   end

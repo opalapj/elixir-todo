@@ -1,12 +1,25 @@
 IO.inspect(self(), label: "main pid")
 
+Todo.Cache.start()
+# Todo.System.run()
+
+IO.inspect(cache_pid = Process.whereis(Todo.Cache), label: "cache pid")
+IO.inspect(Process.alive?(cache_pid), label: "cache alive")
+IO.inspect(Process.info(cache_pid), label: "cache info")
+IO.inspect(Process.info(cache_pid, [:registered_name, :links]), label: "cache registered name & links")
+
+# :timer.sleep(2000)
+# Process.exit(cache_pid, :kill)
+# :timer.sleep(2000)
+#
+# IO.inspect(Process.alive?(cache_pid), label: "cache alive")
 
 # Test Todo.Cache.start
-IO.puts("cache, start")
-{:ok, cache_server} = Todo.Cache.start()
-IO.puts("cache, end")
-IO.inspect(:sys.get_state(cache_server), label: "cache_server, init state")
-IO.inspect(:sys.get_state(Todo.Database), label: "database workers")
+# IO.puts("cache, start")
+# {:ok, cache_server} = Todo.Cache.start()
+# IO.puts("cache, end")
+# IO.inspect(:sys.get_state(cache_server), label: "cache_server, init state")
+# IO.inspect(:sys.get_state(Todo.Database), label: "database workers")
 
 
 # Test Todo.Cache.server_process
@@ -34,5 +47,5 @@ IO.inspect(:sys.get_state(Todo.Database), label: "database workers")
 
 # Test Todo.Cache.server_process
 # Already created list should be read, so Todo.Database.get should be called.
-my_list = Todo.Cache.server_process(cache_server, "my_list")
-her_list = Todo.Cache.server_process(cache_server, "her_list")
+# my_list = Todo.Cache.server_process(cache_server, "my_list")
+# her_list = Todo.Cache.server_process(cache_server, "her_list")
