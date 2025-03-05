@@ -1,16 +1,17 @@
 IO.inspect(self(), label: "main pid")
 
-Todo.ProcessRegistry.start()
+# Todo.ProcessRegistry.start()
+Todo.System.run()
 IO.inspect(registry_pid = Process.whereis(Todo.ProcessRegistry), label: "registry pid")
 IO.inspect(Process.info(registry_pid, [:registered_name, :links]), label: "registry registered name & links")
 
 # Todo.Cache.start()
 # Todo.System.run()
 
-# IO.inspect(cache_pid = Process.whereis(Todo.Cache), label: "cache pid")
-# IO.inspect(Process.info(cache_pid, [:registered_name, :links]), label: "cache registered name & links")
-# IO.inspect(database_pid = Process.whereis(Todo.Database), label: "database pid")
-# IO.inspect(Process.info(database_pid, [:registered_name, :links]), label: "database registered name & links")
+IO.inspect(cache_pid = Process.whereis(Todo.Cache), label: "cache pid")
+IO.inspect(Process.info(cache_pid, [:registered_name, :links]), label: "cache registered name & links")
+IO.inspect(database_pid = Process.whereis(Todo.Database), label: "database pid")
+IO.inspect(Process.info(database_pid, [:registered_name, :links]), label: "database registered name & links")
 
 # :timer.sleep(2000)
 # Process.exit(cache_pid, :kill)

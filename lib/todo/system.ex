@@ -4,12 +4,16 @@ defmodule Todo.System do
 
     children = [
       %{
-        id: Todo.Cache,
-        start: {Todo.Cache, :start, []}
+        id: Todo.ProcessRegistry,
+        start: {Todo.ProcessRegistry, :start, []}
       },
       %{
         id: Todo.Database,
         start: {Todo.Database, :start, []}
+      },
+      %{
+        id: Todo.Cache,
+        start: {Todo.Cache, :start, []}
       }
     ]
 
