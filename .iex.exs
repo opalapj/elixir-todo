@@ -1,6 +1,6 @@
 IO.inspect(self(), label: "main pid")
 
-# Todo.System.run()
+Todo.System.run()
 # IO.inspect(registry_pid = Process.whereis(Todo.ProcessRegistry), label: "registry pid")
 # IO.inspect(Process.info(registry_pid, [:registered_name, :links]), label: "registry registered name & links")
 # IO.inspect(database_pid = Process.whereis(Todo.Database), label: "database pid")
@@ -8,11 +8,12 @@ IO.inspect(self(), label: "main pid")
 # IO.inspect(cache_pid = Process.whereis(Todo.Cache), label: "cache pid")
 # IO.inspect(Process.info(cache_pid, [:registered_name, :links]), label: "cache registered name & links")
 
-Todo.ProcessRegistry.start()
-Todo.DatabaseWorker.start({"database", 7})
-IO.inspect(Registry.select(Todo.ProcessRegistry, [{{:"$1", :"$2", :"$3"}, [], [{{:"$1", :"$2", :"$3"}}]}]), label: "registry pid")
-Todo.DatabaseWorker.store(7, "reg", "edit")
-IO.inspect(Todo.DatabaseWorker.get(7, "reg"), label: "get")
+# Todo.ProcessRegistry.start()
+# Todo.DatabaseWorker.start({"database", 7})
+# Todo.Database.start()
+# IO.inspect(Registry.select(Todo.ProcessRegistry, [{{:"$1", :"$2", :"$3"}, [], [{{:"$1", :"$2", :"$3"}}]}]), label: "registry pid")
+# Todo.DatabaseWorker.store(7, "reg", "edit")
+# IO.inspect(Todo.DatabaseWorker.get(7, "reg"), label: "get")
 
 
 
