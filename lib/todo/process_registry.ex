@@ -5,4 +5,8 @@ defmodule Todo.ProcessRegistry do
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     r
   end
+
+  def via_tuple(key) do
+    {:via, Registry, {__MODULE__, key}}
+  end
 end

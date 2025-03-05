@@ -13,6 +13,8 @@ IO.inspect(Process.info(cache_pid, [:registered_name, :links]), label: "cache re
 IO.inspect(database_pid = Process.whereis(Todo.Database), label: "database pid")
 IO.inspect(Process.info(database_pid, [:registered_name, :links]), label: "database registered name & links")
 
+IO.inspect(Todo.ProcessRegistry.via_tuple(7))
+
 # :timer.sleep(2000)
 # Process.exit(cache_pid, :kill)
 # :timer.sleep(2000)
