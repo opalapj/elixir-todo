@@ -1,23 +1,23 @@
 defmodule Todo.DatabaseWorker do
   use GenServer
 
-  def start(db_folder) do
+  def start({db_folder, worker_id}) do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
-    r = GenServer.start(__MODULE__, db_folder)
+    r = GenServer.start(__MODULE__, db_folder, name: Todo.ProcessRegistry.via_tuple(worker_id))
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     r
   end
 
-  def store(worker_pid, key, data) do
+  def store(worker_id, key, data) do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
-    r = GenServer.cast(worker_pid, {:store, key, data})
+    r = GenServer.cast(Todo.ProcessRegistry.via_tuple(worker_id), {:store, key, data})
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     r
   end
 
-  def get(worker_pid, key) do
+  def get(worker_id, key) do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
-    r = GenServer.call(worker_pid, {:get, key})
+    r = GenServer.call(Todo.ProcessRegistry.via_tuple(worker_id), {:get, key})
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     r
   end
