@@ -14,7 +14,16 @@ defmodule Todo.Database do
   defp worker_spec(worker_id) do
     %{
       id: worker_id,
-      start: {Todo.DatabaseWorker, :start_link, [{@db_folder, worker_id}]}
+      start: {Todo.DatabaseWorker, :start_link, [{@db_folder, worker_id}]},
+      type: :worker
+    }
+  end
+
+  def child_spec(_) do
+    %{
+      id: __MODULE__,
+      start: {__MODULE__, :start_link, []},
+      type: :supervisor
     }
   end
 

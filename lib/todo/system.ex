@@ -3,18 +3,9 @@ defmodule Todo.System do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
 
     children = [
-      %{
-        id: Todo.ProcessRegistry,
-        start: {Todo.ProcessRegistry, :start_link, []}
-      },
-      %{
-        id: Todo.Database,
-        start: {Todo.Database, :start_link, []}
-      },
-      %{
-        id: Todo.Cache,
-        start: {Todo.Cache, :start_link, []}
-      }
+      Todo.ProcessRegistry,
+      Todo.Database,
+      Todo.Cache
     ]
 
     Supervisor.start_link(

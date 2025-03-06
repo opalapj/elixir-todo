@@ -18,6 +18,14 @@ defmodule Todo.Cache do
     r
   end
 
+  def child_spec(_) do
+    %{
+      id: __MODULE__,
+      start: {__MODULE__, :start_link, []},
+      type: :worker
+    }
+  end
+
   @doc """
   Retrieves a to-do server process (its pid) for a given name, optionally
   starting the process if it isn’t already running.

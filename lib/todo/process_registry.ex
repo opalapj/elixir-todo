@@ -9,4 +9,12 @@ defmodule Todo.ProcessRegistry do
   def via_tuple(key) do
     {:via, Registry, {__MODULE__, key}}
   end
+
+  def child_spec(_) do
+    Supervisor.child_spec(
+      Registry,  # Registry's child spec has type: :supervisor.
+      id: __MODULE__,
+      start: {__MODULE__, :start_link, []}
+    )
+  end
 end
