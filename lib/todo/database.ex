@@ -6,7 +6,7 @@ defmodule Todo.Database do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
     File.mkdir_p!(@db_folder)
     children = Enum.map(1..@pool_size, &worker_spec/1)
-    r = Supervisor.start_link(children, strategy: :one_for_one)
+    r = Supervisor.start_link(children, strategy: :one_for_one, name: __MODULE__)
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     r
   end

@@ -10,7 +10,8 @@ defmodule Todo.System do
 
     Supervisor.start_link(
       children,
-      strategy: :one_for_one
+      strategy: :one_for_one,
+      name: __MODULE__
     )
 
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
