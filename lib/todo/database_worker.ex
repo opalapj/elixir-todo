@@ -1,7 +1,7 @@
 defmodule Todo.DatabaseWorker do
   use GenServer
 
-  def start({db_folder, worker_id}) do
+  def start_link({db_folder, worker_id}) do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
     r = GenServer.start_link(__MODULE__, db_folder, name: Todo.ProcessRegistry.via_tuple(worker_id))
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")

@@ -35,11 +35,11 @@ defmodule Todo.Server do
 
   Executes `Todo.List.new/1` during the creation of a new process.
   """
-  @spec start(String.t()) :: {:ok, pid}
-  def start(todo_list_name) do
+  @spec start_link(String.t()) :: {:ok, pid}
+  def start_link(todo_list_name) do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
     # GenServer.start(module, init_arg, options \\ [])
-    r = GenServer.start(__MODULE__, todo_list_name)
+    r = GenServer.start_link(__MODULE__, todo_list_name)
     # GenServer.start returns {:ok, pid}, where pid is the PID of the server.
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     r

@@ -2,7 +2,7 @@ defmodule Todo.Database do
   @pool_size 3
   @db_folder "./database"
 
-  def start() do
+  def start_link() do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
     File.mkdir_p!(@db_folder)
     children = Enum.map(1..@pool_size, &worker_spec/1)
@@ -14,7 +14,7 @@ defmodule Todo.Database do
   defp worker_spec(worker_id) do
     %{
       id: worker_id,
-      start: {Todo.DatabaseWorker, :start, [{@db_folder, worker_id}]}
+      start: {Todo.DatabaseWorker, :start_link, [{@db_folder, worker_id}]}
     }
   end
 
