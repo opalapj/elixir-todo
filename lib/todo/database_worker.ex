@@ -3,21 +3,21 @@ defmodule Todo.DatabaseWorker do
 
   def start_link({db_folder, worker_id}) do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
-    r = GenServer.start_link(__MODULE__, db_folder, name: Todo.ProcessRegistry.via_tuple(worker_id))
+    r = GenServer.start_link(__MODULE__, db_folder, name: via_tuple(worker_id))
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     r
   end
 
   def store(worker_id, key, data) do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
-    r = GenServer.cast(Todo.ProcessRegistry.via_tuple(worker_id), {:store, key, data})
+    r = GenServer.cast(via_tuple(worker_id), {:store, key, data})
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     r
   end
 
   def get(worker_id, key) do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
-    r = GenServer.call(Todo.ProcessRegistry.via_tuple(worker_id), {:get, key})
+    r = GenServer.call(via_tuple(worker_id), {:get, key})
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     r
   end
@@ -62,5 +62,9 @@ defmodule Todo.DatabaseWorker do
 
   defp filepath(db_folder, key) do
     Path.join(db_folder, to_string(key))
+  end
+
+  defp via_tuple(worker_id) do
+    Todo.ProcessRegistry.via_tuple({__MODULE__, worker_id})
   end
 end
