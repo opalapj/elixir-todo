@@ -26,7 +26,7 @@ defmodule Todo.Server do
       Todo.Server.entries(todo_server, {2025, 01, 21})
   """
 
-  use GenServer
+  use GenServer, restart: :temporary
 
   # Client API.
 
