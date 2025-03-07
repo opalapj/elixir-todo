@@ -48,3 +48,6 @@ Todo.Server.add_entry(my_list, %{date: {2025, 01, 23}, subject: "Hangover"})
 
 # Test Todo.Server.entries
 IO.inspect(Todo.Server.entries(my_list, {2025, 01, 22}), label: "entries")
+
+# Test presence of "my_list" server in process registry.
+IO.inspect(Registry.select(Todo.ProcessRegistry, [{{:"$1", :"$2", :"$3"}, [], [{{:"$1", :"$2", :"$3"}}]}]), label: "registry content")

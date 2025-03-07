@@ -39,7 +39,7 @@ defmodule Todo.Server do
   def start_link(todo_list_name) do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
     # GenServer.start(module, init_arg, options \\ [])
-    r = GenServer.start_link(__MODULE__, todo_list_name)
+    r = GenServer.start_link(__MODULE__, todo_list_name, name: via_tuple(todo_list_name))
     # GenServer.start returns {:ok, pid}, where pid is the PID of the server.
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     r
@@ -138,5 +138,9 @@ defmodule Todo.Server do
     new_state = {todo_list_name, Todo.Database.get(todo_list_name) || Todo.List.new()}
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     {:noreply, new_state}
+  end
+
+  defp via_tuple(worker_id) do
+    Todo.ProcessRegistry.via_tuple({__MODULE__, worker_id})
   end
 end
