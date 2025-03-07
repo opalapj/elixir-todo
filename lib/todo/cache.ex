@@ -4,8 +4,6 @@ defmodule Todo.Cache do
   maps to-do list names to to-do server pids.
   """
 
-  use GenServer
-
   @doc """
   Starts a GenServer process which stores to-do lists (elixir map) as process's
   state.
@@ -13,17 +11,18 @@ defmodule Todo.Cache do
   @spec start_link() :: {:ok, pid}
   def start_link() do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
-    r = GenServer.start_link(__MODULE__, nil, name: __MODULE__)
+    r = DynamicSupervisor.start_link(strategy: :one_for_one, name: __MODULE__)
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     r
   end
 
   def child_spec(_) do
-    %{
+    Supervisor.child_spec(
+      # DynamicSupervisor's child spec has type: :supervisor.
+      DynamicSupervisor,
       id: __MODULE__,
-      start: {__MODULE__, :start_link, []},
-      type: :worker
-    }
+      start: {__MODULE__, :start_link, []}
+    )
   end
 
   @doc """
@@ -33,34 +32,18 @@ defmodule Todo.Cache do
   @spec server_process(todo_list_name :: String.t()) :: pid
   def server_process(todo_list_name) do
     IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
-    r = GenServer.call(__MODULE__, {:server_process, todo_list_name})
-    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
-    r
-  end
-
-  @impl GenServer
-  def init(_) do
-    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
-    IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
-    {:ok, %{}}
-  end
-
-  @impl GenServer
-  def handle_call({:server_process, todo_list_name}, _, todo_servers) do
-    IO.puts("Enter #{inspect({__MODULE__, __ENV__.function, self()})}")
 
     r =
-      case Map.fetch(todo_servers, todo_list_name) do
-        {:ok, todo_server} ->
-          {:reply, todo_server, todo_servers}
-
-        :error ->
-          {:ok, new_server} = Todo.Server.start_link(todo_list_name)
-          todo_servers = Map.put(todo_servers, todo_list_name, new_server)
-          {:reply, new_server, todo_servers}
+      case start_child(todo_list_name) do
+        {:ok, pid} -> pid
+        {:error, {:already_started, pid}} -> pid
       end
 
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
     r
+  end
+
+  defp start_child(todo_list_name) do
+    DynamicSupervisor.start_child(__MODULE__, {Todo.Server, todo_list_name})
   end
 end
