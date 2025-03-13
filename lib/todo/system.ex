@@ -8,12 +8,14 @@ defmodule Todo.System do
       Todo.Cache
     ]
 
-    Supervisor.start_link(
-      children,
-      strategy: :one_for_one,
-      name: __MODULE__
-    )
+    r =
+      Supervisor.start_link(
+        children,
+        strategy: :one_for_one,
+        name: __MODULE__
+      )
 
     IO.puts("Exit #{inspect({__MODULE__, __ENV__.function, self()})}")
+    r
   end
 end

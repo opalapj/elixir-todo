@@ -1,7 +1,7 @@
 File.rm_rf("./database")  # Remove database directory at first.
 
 IO.write("\n")
-Todo.System.run()
+# Todo.System.run()
 
 IO.write("\n")
 IO.inspect(main_pid = self(), label: "main pid")
